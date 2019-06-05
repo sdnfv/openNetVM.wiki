@@ -22,4 +22,4 @@
     - When the CI is busy with another request it will deny all other requests and respond with a *I'm busy, retry in 10 min* message, which is clearly not ideal for a good CI sysytem. CI should implement some type of a request queue to resolve this.
 
 4. Better resource management(long term)
- - Utilizing the new cluster software we can figure out which nodes are unused and always have them ready to run CI tests. This would help speed up the CI process. 
+    - Utilizing the new cluster software we can figure out which nodes are unused and always have them ready to run CI tests. This would help speed up the CI process. 

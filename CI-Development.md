@@ -1,5 +1,7 @@
 ## This page will serve as description and development plans for our CI system
 
+**Current CI maintainer @kevindweb.**
+
 ### Currently CI does 3 main functions:
 
 1. Checks if the PR was submitted to the `develop` branch

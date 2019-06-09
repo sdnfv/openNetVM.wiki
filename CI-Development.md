@@ -1,6 +1,6 @@
 ## This page will serve as description and development plans for our CI system
 
-**Current CI maintainer @kevindweb.**
+**Current CI maintainers: primary - @kevindweb, secondary - @koolzz.**
 
 ### Currently CI does 3 main functions:
 

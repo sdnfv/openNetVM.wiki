@@ -12,8 +12,7 @@
 
 ### Done
 
-
-3. Event queue ✔️ 
+1. Event queue ✔️ 
     - When the CI is busy with another request it will deny all other requests and respond with a *I'm busy, retry in 10 min* message, which is clearly not ideal for a good CI system. CI should implement some type of a request queue to resolve this.
 
 ### Planned features

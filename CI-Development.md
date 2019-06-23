@@ -25,5 +25,9 @@
 2. Linter coverage
     - Currently we only lint .c, .h, .cpp files. We have a lot of python/shell scripts that we should also be linting.
 
-3. Better resource management(long term)
+3. Github Messaging
+    - With the new CI modes, and a message editing api from github3.py, we are able to post responses as they come in. 
+    - Linting data comes much faster than speed testing for example, so NF data will be appended to an already posted message in Github for quick responses.
+
+4. Better resource management(long term)
     - Utilizing the new cluster software we can figure out which nodes are unused and always have them ready to run CI tests. This would help speed up the CI process. 

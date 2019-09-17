@@ -26,5 +26,13 @@ Network functions are typically a single thread with two portions:
 ## What actions can NFs perform?
 
 ## How do packets move between network functions?
+When a network function is instantiated, a [struct onvm_nf](https://github.com/sdnfv/openNetVM/blob/master/onvm/onvm_nflib/onvm_common.h#L261) structure is created alongside it. Along with important pieces of network function specific values, it also contains a ring buffer to store packets. The important field values involving NF to NF communication are the `rx_ring` and the `nf_tx_mgr` data structures.
+
+If a network function wishes to send a packet to another network functions rx_ring, it must modify the packets metadata within the sending network functions `packet_handler`. The [onvm_pkt_meta](https://github.com/sdnfv/openNetVM/blob/master/onvm/onvm_nflib/onvm_common.h#L108) allows for this metadata implementation, which allows the [main network function loop](https://github.com/sdnfv/openNetVM/blob/master/onvm/onvm_nflib/onvm_nflib.c#L557) to understand what to do next with the packet (drop, send to another NF, or send out of the system). 
+
+An example of this process can be seen in the [simple_forward](https://github.com/sdnfv/openNetVM/blob/master/examples/simple_forward/forward.c#L162) network function.
+Here, the packet_handler receives a packet and proceeds to modify its corresponding meta-data. `meta->destination` must be set to `ONVM_NF_TONF` along with the destination (service ID) of the intended recipient. Upon completion, the main network function loop will enqueue the packets onto the recipient network functions `rx_ring`.
+ 
+
 
 ## How are packets sent out of the server?

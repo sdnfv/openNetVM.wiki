@@ -1,19 +1,20 @@
-OpenNetVM supports 2 modes, by default NFs use the packet_handler callback function that processes packet 1 by 1. The second is the advanced rings mode which gives the NF full control of its rings and allows the developer to do anything they want.
+OpenNetVM supports 2 modes, by default NFs use the packet_handler callback function that processes packets 1 by 1. The second is the advanced rings mode which gives the NF full control of its rings and allows the developer to do anything they want.
 
-**The scaling NF provides a clear separation of the two modes and can be found [here](https://github.com/sdnfv/openNetVM/blob/master/examples/scaling_example/scaling.c).**
-
-# Default mode API init sequence:
+# Default Callback mode API init sequence:
+The [Bridge NF](https://github.com/sdnfv/openNetVM/blob/46bbc962a0ef2ddfd774a7fda798f9ea92b7b116/examples/bridge/bridge.c#L160) is a simple example illustrating this process.
 
 1. First step is initializing the onvm context
     ```c
     struct onvm_nf_local_ctx *nf_local_ctx;
     nf_local_ctx = onvm_nflib_init_nf_local_ctx();
     ```
+This configures basic meta data the NF.
 
 2. Start the signal handler
     ```c
     onvm_nflib_start_signal_handler(nf_local_ctx, NULL);
     ```
+This ensures signals will be caught to correctly shut down the NF (i.e., to notify the manager).
 
 3. Define the function table for the NF
     ```c
@@ -22,6 +23,7 @@ OpenNetVM supports 2 modes, by default NFs use the packet_handler callback funct
     nf_function_table->pkt_handler = &packet_handler;
     nf_function_table->setup = &nf_setup;
     ```
+The `pkt_handler` call back will be executed on each packet arrival.  The `setup` function is called only once after the NF is initialized.
 
 4. Initialize ONVM and adjust the argc, argv based on the return value.
     ```c
@@ -38,6 +40,7 @@ OpenNetVM supports 2 modes, by default NFs use the packet_handler callback funct
     argc -= arg_offset;
     argv += arg_offset;
     ```
+This initializes DPDK and notifies the Manager that a new NF is starting.
 
 5. Parse NF specific args
     ```c
@@ -53,6 +56,7 @@ OpenNetVM supports 2 modes, by default NFs use the packet_handler callback funct
     ```c
     onvm_nflib_run(nf_local_ctx);
     ```
+This will cause the NF to enter the run loop, trigger a callback on each new packet.
 
 7. Stop the NF
     ```c
@@ -60,6 +64,7 @@ OpenNetVM supports 2 modes, by default NFs use the packet_handler callback funct
     ```
 
 # Advanced rings API init sequence:
+The scaling NF provides a clear separation of the two modes and can be found [here](https://github.com/sdnfv/openNetVM/blob/master/examples/scaling_example/scaling.c).
 
 1. First step is initializing the onvm context
     ```c

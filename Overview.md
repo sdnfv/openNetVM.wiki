@@ -1,0 +1,27 @@
+This page answers common questions about OpenNetVM's Architecture.
+
+## Does OpenNetVM use Virtual Machines?
+Not anymore!  Originally, the platform was designed to run KVM-based virtual machines. However, now we use regular processes for NFs, which can be optionally deployed inside containers.  The name has been kept for historical reasons.
+
+## What are the system's main components?
+The OpenNetVM manager has a minimum of three threads:
+  - The [RX Thread(s)](https://github.com/sdnfv/openNetVM/blob/46bbc962a0ef2ddfd774a7fda798f9ea92b7b116/onvm/onvm_mgr/main.c#L182) receives packets from the NIC and deliver them to the first NF in a chain. By default there is only 1 RX thread, but this can be changed with the `ONVM_NUM_RX_THREADS` macro in [onvm_init.h](https://github.com/sdnfv/openNetVM/blob/46bbc962a0ef2ddfd774a7fda798f9ea92b7b116/onvm/onvm_mgr/onvm_init.h#L96) 
+  - The [TX Thread(s)](https://github.com/sdnfv/openNetVM/blob/46bbc962a0ef2ddfd774a7fda798f9ea92b7b116/onvm/onvm_mgr/main.c#L217) retrieves packets after NFs finish processing them, and sends them out the NIC. If you have multiple NIC ports you may need to increase the number of TX threads in the manager command line arguments.
+  - The [Master Stats Thread](https://github.com/sdnfv/openNetVM/blob/46bbc962a0ef2ddfd774a7fda798f9ea92b7b116/onvm/onvm_mgr/main.c#L77) detects when new NFs start and helps initialize them. It also periodically prints out statistics.
+  - (Optional) The [Wakeup Thread(s)](https://github.com/sdnfv/openNetVM/blob/46bbc962a0ef2ddfd774a7fda798f9ea92b7b116/onvm/onvm_mgr/main.c#L280) is used if shared CPU mode is enabled with the `-c` argument. The thread checks whether any sleeping NFs have received packets and wakes them with a semaphore. This allows NFs to share CPUs without constantly polling for packets.
+
+Network functions are typically a single thread with two portions:
+  - nflib provides the library functions to interact with the Manager. When NFs start they typically call `onvm_nflib_run` to start the main run loop.
+  - When packets arrive for the NF, the nflib run loop will execute the NF's packet handler function. This should contain the application logic for the NF.
+  - Alternatively, NFs can use the Advanced Ring mode to have direct access to their incoming packet queues, allowing for more complex execution models.
+  - The `onvm_nflib_scale` API can be used for NFs that require multiple threads. The Manager views each scaled thread as a distinct NF with its own packet queues.
+
+## Where are packets first received?
+
+## How do packets move between network functions?
+
+## How do NFs process packets?
+
+## What actions can NFs perform?
+
+## How are packets sent out of the server?

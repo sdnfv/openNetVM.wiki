@@ -17,6 +17,7 @@ Network functions are typically a single thread with two portions:
   - When packets arrive for the NF, the nflib run loop will execute the NF's packet handler function. This should contain the application logic for the NF.
   - Alternatively, NFs can use the Advanced Ring mode to have direct access to their incoming packet queues, allowing for more complex execution models.
   - The `onvm_nflib_scale` API can be used for NFs that require multiple threads. The Manager views each scaled thread as a distinct NF with its own packet queues.
+  - See the [NF API page](../NF-API) for more details.
 
 ## Where are packets first received?
 

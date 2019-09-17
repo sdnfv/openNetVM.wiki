@@ -6,7 +6,7 @@ OpenNetVM focuses on efficient communication between NFs composed into service c
 
 You can read more about it at the [Project Website](http://sdnfv.github.io/onvm/).
 
-To install and use openNetVM, follow [this guide](https://github.com/sdnfv/openNetVM/blob/master/INSTALL.md).
+To install and use openNetVM, follow [this guide](https://github.com/sdnfv/openNetVM/blob/master/docs/Install.md).
 
 To learn about its architecture, visit the [Overview](/sdnfv/openNetVM/wiki/Overview) page.
 

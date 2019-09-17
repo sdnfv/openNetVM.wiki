@@ -8,4 +8,6 @@ You can read more about it at the [Project Website](http://sdnfv.github.io/onvm/
 
 To install and use openNetVM, follow [this guide](https://github.com/sdnfv/openNetVM/blob/master/INSTALL.md).
 
-### These WIKI pages will act as a reference for developers using openNetVM in their research
+To learn about its architecture, visit the [Overview](../Overview) page.
+
+To learn about NF development, check the [NF API](../NF-API) page.

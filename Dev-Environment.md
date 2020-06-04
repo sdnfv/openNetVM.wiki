@@ -66,6 +66,8 @@ Host hostname
 * To disconnect from a remote host, select **File -> Close Remote Connection** or exit VS Code 
 
 ## Nimbus Cluster Work Environment 
+
+### Nimbus VPN Method
 * In order to connect directly to your node in the Nimbus Cluster through VS Code, you must be connected to the [Nimbus VPN](http://nimbus.seas.gwu.edu/vpn/)
 * Navigate to your system's ```.ssh``` directory: 
 
@@ -79,11 +81,51 @@ Host nimbnodeX
     Username user_name
 ```
  where 'X' is the node assigned by a Nimbus Cluster system administrator 
+
 * Launch VS Code and click on the green icon on the lower lefthand corner to open a remote window
 * Select 'Remote-SSH: Connect to Host' and enter ```user@nimbus.seas.gwu.edu``` when prompted
 * VSCode will automatically connect and set itself up
     * See [Troubleshooting tips](https://code.visualstudio.com/docs/remote/troubleshooting#_troubleshooting-hanging-or-failing-connections) for connection issues and [Fixing SSH file permissions](https://code.visualstudio.com/docs/remote/troubleshooting#_fixing-ssh-file-permission-errors) for permissions errors
-* After the connection is complete, you will be in an empty window and can then navigate to any folder or workspace using **File -> Open** or **File -> WorkSpace** 
+* After the connection is complete, you will be in an empty window and can then navigate to any folder or workspace using **File -> Open** or **File -> Workspace** 
+* To disconnect from a remote host, select **File -> Close Remote Connection** or exit VS Code 
+
+### Alternative Method
+
+You can also connect to the Nimbus Cluster through VS Code without using the Nimbus VPN. For instructions on how to configure this, see below.
+
+#### If working with macOS or Linux:
+* Navigate to your system's ```.ssh``` directory: 
+
+    ```$ cd /Users/[Username]/.ssh```
+
+    and modify the ```config``` file to include: 
+
+```
+Host nimbnodeX
+    Username user_name
+    ProxyCommand ssh -q user_name@nimbus.seas.gwu.edu nc -q0 %h 22
+```
+ where 'X' is the node assigned by a Nimbus Cluster system administrator 
+
+#### If working with Windows:
+* Navigate to your system's ```.ssh``` directory: 
+
+    ```$ cd /Users/[Username]/.ssh```
+
+    and modify the ```config``` file to include: 
+```
+Host nimbnodeX
+    Username user_name
+    ProxyCommand C:\Windows\System32\OpenSSH\ssh.exe -q user_name@nimbus.seas.gwu.edu nc -q0 %h 22
+```
+ where 'X' is the node assigned by a Nimbus Cluster system administrator 
+
+#### Next:
+* Launch VS Code and click on the green icon on the lower lefthand corner to open a remote window
+* Select 'Remote-SSH: Connect to Host' and select the host you added, ```nimbnodeX```, when prompted
+* VSCode will automatically connect and set itself up
+    * See [Troubleshooting tips](https://code.visualstudio.com/docs/remote/troubleshooting#_troubleshooting-hanging-or-failing-connections) for connection issues and [Fixing SSH file permissions](https://code.visualstudio.com/docs/remote/troubleshooting#_fixing-ssh-file-permission-errors) for permissions errors
+* After the connection is complete, you will be in an empty window and can then navigate to any folder or workspace using **File -> Open** or **File -> Workspace** 
 * To disconnect from a remote host, select **File -> Close Remote Connection** or exit VS Code 
 
 ## cpplint Setup

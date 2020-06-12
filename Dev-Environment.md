@@ -39,7 +39,7 @@
 
     ```$ cd /Users/[Username]/.ssh```
 
-    and modify the ```config``` file to include: 
+    and modify the ```config``` file to include (**macOS** or **Linux**) : 
 
 ```
 Host hostname
@@ -51,6 +51,18 @@ Host hostname
   UseKeyChain yes
   AddKeysToAgent yes
 ```
+
+or (**Windows**) :
+
+```
+Host hostname
+  HostName hostname
+  Port portNum
+  User user_name
+  IdentityFile ~/.ssh/id_rsa
+  AddKeysToAgent yes
+```
+
 * Select 'Remote-SSH: Connect to Host' and enter ```ssh -p portNum user@hostname``` when prompted
 * VS Code will automatically connect and set itself up
     * See [Troubleshooting tips](https://code.visualstudio.com/docs/remote/troubleshooting#_troubleshooting-hanging-or-failing-connections) for connection issues and [Fixing SSH file permissions](https://code.visualstudio.com/docs/remote/troubleshooting#_fixing-ssh-file-permission-errors) for permissions errors
@@ -168,3 +180,8 @@ To edit and share your code with other collaborators in real-time, you can start
 * To terminate your session, open the 'Live Share' custom tab and select 'Stop collaboration session'
     * After the session has ended, guests will no longer have access to any content and all temp files will be cleaned up 
 
+### Troubleshooting
+
+On **Windows**, connecting GitHub to Visual Studio Code often has issues with GitHub Actions Permissions. VS Code often fails to request the "Workflow" permission, which is necessary for running the GitHub Actions we have on our repository. If you run into an error when pushing to a forked branch: `[remote rejected] <branch name> -> <branch name> (refusing to allow an OAuth App to create or update workflow`, it is likely because you don't have the "Workflow" scope on the OAuth link you accepted to connect VS Code and GitHub. 
+
+To fix this, simply change the long OAuth link VS Code sends you to: `scope=repo` should be `scope=repo,workflow`. Once you update the link and load the page, you should be able to accept the updated permissions and push to GitHub.

@@ -31,7 +31,7 @@
 
 
 ## CloudLab Work Environment
-* Setup your [SSH public key](https://kb.iu.edu/d/aews) if you have not already done so
+* Setup your [SSH public key](https://help.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) if you have not already done so
 * Login to your CloudLab account and select 'Manage SSH Keys' under your account profile and add your public key
 * When you instantiate a CloudLab experiment, a unique SSH command will be generated for you in the form: ```ssh -p portNum user@hostname``` listed under **Experiment -> List View -> SSH Command** 
 * Ensure that your generated ssh command works by running it in terminal 

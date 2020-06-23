@@ -13,7 +13,7 @@ The set up of Pktgen will require 2 nodes, Node A and Node B. Node A will run Pk
 
 As noted, both nodes must be bound to the same NIC port(s). 
 
-#### Running Pktgen with 1 Port 
+### Running Pktgen with 1 Port 
 1. Start the manager on Node B with 1 port: `./go.sh 0,1,2 1 0xF0 -s stdout`
 2. On Node A, modify `/tools/Pktgen/OpenNetVM-Scripts/pktgen-config.lua` (the Lua configuration script) to indicate the correct MAC address   
     `pktgen.set_mac("0", "aa:bb:cc:dd:ee:ff")`   
@@ -25,7 +25,7 @@ As noted, both nodes must be bound to the same NIC port(s).
 
 
 *To stop the transmission of packets, enter `stp` in the Pktgen command line on Node A. To quit Pktgen, use `quit`.*
-#### Running Pktgen with 2 Ports
+### Running Pktgen with 2 Ports
 
 Before running the openNetVM manager, assure that both Node A and B have the same two 10Gb network interface bound to the DPDK driver (see dpdk/usertools). 
 
@@ -47,7 +47,7 @@ Running Pktgen with 2 ports is very similar to running it with just a single por
 
  *To stop the transmission of packets, enter `stp` in the Pktgen command line on Node A. To quit Pktgen, use `quit`.*
 
-##### Cloudlab Tutorial: Run Bridge NF with Pktgen using 2 Ports 
+### Cloudlab Tutorial: Run Bridge NF with Pktgen using 2 Ports 
 
 The demo will be conducted on [CloudLab](https://www.cloudlab.us/login.php) and will follow the basic 2 Node Pktgen steps outlined above.  
 
@@ -99,16 +99,16 @@ If you'd like to see the Bridge NF working more clearly, you can try sending pac
 
 ## Customizing Packets  
 Several user-friendly customization functions are offered through the [Lua configuration file](https://github.com/sdnfv/openNetVM-dev/blob/master/tools/Pktgen/openNetVM-Scripts/pktgen-config.lua).
-#### Setting Packet Size
+### Setting Packet Size
 Setting the byte size of packets is important for performance testing. The Lua configuration file allows users to do this:   
 `pktgen.set("all", "size", 64);`
 <br>
-#### Specifying Protocol 
+### Specifying Protocol 
 If you wish to specify the protocol of each packet, this can be done by modifying the following configuration:   
 `pktgen.set_proto("all", "udp");` 
 ***Note:*** Pktgen currently supports TCP/UDP/ICMP protocols.
 </br>
-#### Number of Packets
+### Number of Packets
 You may specify the number of packets you want transmit with:  `pktgen.set("all", "count", 100000);`
 This indicates that you'd like to transmit 100,000 packets.
 

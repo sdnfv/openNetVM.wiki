@@ -27,7 +27,7 @@ As noted, both nodes must be bound to the same NIC port(s).
 *To stop the transmission of packets, enter `stp` in the Pktgen command line on Node A. To quit Pktgen, use `quit`.*
 ### Running Pktgen with 2 Ports
 
-Before running the openNetVM manager, assure that both Node A and B have the same two 10Gb network interface bound to the DPDK driver (see dpdk/usertools). 
+Before running the openNetVM manager, assure that both Node A and B have the same two 10Gb network interface bound to the DPDK driver (see `./dpdk/usertools`). 
 
 Running Pktgen with 2 ports is very similar to running it with just a single port.
 

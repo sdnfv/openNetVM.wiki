@@ -31,7 +31,7 @@ Before running the openNetVM manager, assure that both Node A and B have the sam
 
 Running Pktgen with 2 ports is very similar to running it with just a single port.
 
-1. Start the manager on Node B with a port mask argument of 3: `./go.sh 0,1,2 3 0xf0 -s stdout` (The `3`  will indicate that 2 ports are to be used by the manager)
+1. Start the manager on Node B with a port mask argument of 3: `./go.sh 0,1,2 3 0xF0 -s stdout` (The `3`  will indicate that 2 ports are to be used by the manager)
 2. On Node A, modify [the Lua configuration script](https://github.com/sdnfv/openNetVM/blob/master/tools/Pktgen/openNetVM-Scripts/pktgen-config.lua) to have the correct MAC addresses   
 `pktgen.set_mac("0", "aa:bb:cc:dd:ee:ff");`
 `pktgen.set_mac("1", "aa:bb:cc:dd:ee:ff");` 

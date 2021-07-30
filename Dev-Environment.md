@@ -127,7 +127,7 @@ Host nimbnodeX
     and modify the ```config``` file to include: 
 ```
 Host nimbnodeX
-    Username user_name
+    User user_name
     ProxyCommand C:\Windows\System32\OpenSSH\ssh.exe -q user_name@nimbus.seas.gwu.edu nc -q0 %h 22
 ```
  where 'X' is the node assigned by a Nimbus Cluster system administrator 
